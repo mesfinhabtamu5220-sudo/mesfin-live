@@ -84,3 +84,45 @@ Create Profile
 <footer>© 2026 MESFIN LIVE</footer>
 </body>
 </html>
+
+
+<section class="card" id="live-room">
+<h2>🔴 MESFIN LIVE ROOMS</h2>
+<p>Welcome to our live community!</p>
+<input id="roomName" placeholder="Enter Live Room Name">
+<button onclick="createRoom()">Create Live Room</button>
+<div id="roomList"></div>
+</section>
+
+<section class="card" id="community-chat">
+<h2>💬 MESFIN COMMUNITY CHAT</h2>
+<div id="chatMessages" style="height:180px;overflow:auto;background:#15151b;padding:10px;border-radius:8px;">
+<p>Welcome to MESFIN LIVE Chat!</p>
+</div>
+<input id="chatInput" placeholder="Write your message...">
+<button onclick="sendMessage()">Send Message</button>
+</section>
+
+<script>
+function createRoom(){
+ const name=document.getElementById("roomName").value.trim();
+ if(!name){alert("Enter room name");return;}
+ const room=document.createElement("div");
+ room.className="card";
+ room.textContent="🔴 "+name;
+ document.getElementById("roomList").appendChild(room);
+ document.getElementById("roomName").value="";
+}
+
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const message=input.value.trim();
+ if(!message)return;
+ const p=document.createElement("p");
+ p.textContent="You: "+message;
+ document.getElementById("chatMessages").appendChild(p);
+ input.value="";
+}
+</script>
+</body>
+</html>
