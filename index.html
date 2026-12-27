@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MESFIN LIVE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101014;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#17171d;padding:20px;
+ text-align:center;border-bottom:2px solid #d6a83d;
+}
+header h1{color:#d6a83d;margin:0}
+nav{
+ display:flex;justify-content:space-around;
+ padding:15px;background:#202027;
+ position:sticky;top:0;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+main{padding:18px}
+h2{color:#d6a83d}
+.welcome{
+ background:#24242c;padding:22px;
+ border-radius:14px;text-align:center;
+}
+.card{
+ background:#22222a;padding:18px;
+ border-radius:12px;margin:15px 0;
+}
+button{
+ background:#d6a83d;color:#111;
+ border:0;padding:12px 20px;
+ border-radius:8px;font-weight:bold;
+}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #555;
+ background:#222;color:white;
+}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>MESFIN LIVE</h1>
+<p>Live Streaming & Chat Community</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#live">Live</a>
+<a href="#chat">Chat</a>
+<a href="#profile">Profile</a>
+</nav>
+<main>
+<section id="home" class="welcome">
+<h2>Welcome to MESFIN LIVE</h2>
+<p>Connect, Share and Enjoy Together!</p>
+<button onclick="alert('Welcome to MESFIN LIVE!')">
+Get Started
+</button>
+</section>
+<section id="live" class="card">
+<h2>Live Rooms</h2>
+<p>No live rooms yet.</p>
+</section>
+<section id="chat" class="card">
+<h2>Community Chat</h2>
+<p>Chat feature coming soon.</p>
+</section>
+<section id="profile" class="card">
+<h2>Create Profile</h2>
+<input placeholder="Your Name">
+<input placeholder="Email">
+<button onclick="alert('Profile demo only')">
+Create Profile
+</button>
+</section>
+</main>
+<footer>© 2026 MESFIN LIVE</footer>
+</body>
+</html>
