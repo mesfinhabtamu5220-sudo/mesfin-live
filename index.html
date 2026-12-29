@@ -113,5 +113,81 @@ function sendMessage(){
 }
 </script>
 <footer>© 2026 MESFIN LIVE</footer>
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    query,
+    orderBy,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCOk9eNvj86TnCOBizw6LixIAv3n8fO4SA",
+    authDomain: "mesfin-live-6d757.firebaseapp.com",
+    projectId: "mesfin-live-6d757",
+    storageBucket: "mesfin-live-6d757.firebasestorage.app",
+    messagingSenderId: "1070300422973",
+    appId: "1:1070300422973:web:98766bf1ae5f2d03769b54"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.mesfinRegister = async function(email, password) {
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
+
+  window.mesfinLogin = async function(email, password) {
+    return signInWithEmailAndPassword(auth, email, password);
+  };
+
+  window.mesfinLogout = async function() {
+    return signOut(auth);
+  };
+
+  window.mesfinSendMessage = async function(message) {
+    if (!auth.currentUser) {
+      alert("Please sign in first.");
+      return;
+    }
+
+    await addDoc(collection(db, "messages"), {
+      text: message,
+      uid: auth.currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+  };
+
+  const messagesQuery = query(
+    collection(db, "messages"),
+    orderBy("createdAt", "asc")
+  );
+
+  onSnapshot(messagesQuery, snapshot => {
+    const box = document.getElementById("chatMessages");
+    if (!box) return;
+
+    box.innerHTML = "";
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const p = document.createElement("p");
+      p.textContent = data.text;
+      box.appendChild(p);
+    });
+  });
+</script>
 </body>
 </html>
