@@ -65,12 +65,42 @@ Get Started
 </button>
 </section>
 <section id="profile" class="card">
-<h2>Create Profile</h2>
-<input placeholder="Your Name">
-<input placeholder="Email">
-<button onclick="alert('Profile demo only')">
-Create Profile
-</button>
+  <h2>MESFIN LIVE ACCOUNT</h2>
+
+  <p>አዲስ መለያ ፍጠር ወይም ግባ</p>
+
+  <input
+    id="profileEmail"
+    type="email"
+    placeholder="Email"
+  >
+
+  <input
+    id="profilePassword"
+    type="password"
+    placeholder="Password"
+  >
+
+  <button onclick="
+    mesfinRegister(
+      document.getElementById('profileEmail').value,
+      document.getElementById('profilePassword').value
+    ).then(() => alert('Registration successful'))
+    .catch(e => alert(e.message))
+  ">Register</button>
+
+  <button onclick="
+    mesfinLogin(
+      document.getElementById('profileEmail').value,
+      document.getElementById('profilePassword').value
+    ).then(() => alert('Login successful'))
+    .catch(e => alert(e.message))
+  ">Login</button>
+
+  <button onclick="
+    mesfinLogout().then(() => alert('Logged out'))
+    .catch(e => alert(e.message))
+  ">Logout</button>
 </section>
 </main>
 
