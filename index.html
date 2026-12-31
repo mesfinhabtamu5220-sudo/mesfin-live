@@ -131,15 +131,18 @@ function createRoom(){
  document.getElementById("roomList").appendChild(room);
  document.getElementById("roomName").value="";
 }
-
-function sendMessage(){
+async function sendMessage(){
  const input=document.getElementById("chatInput");
  const message=input.value.trim();
+
  if(!message)return;
- const p=document.createElement("p");
- p.textContent="You: "+message;
- document.getElementById("chatMessages").appendChild(p);
- input.value="";
+
+ try {
+   await window.mesfinSendMessage(message);
+   input.value="";
+ } catch(error) {
+   alert("Message failed: "+error.message);
+ }
 }
 </script>
 <footer>© 2026 MESFIN LIVE</footer>
